@@ -203,7 +203,7 @@ const llano = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 let apartados = null, elegido = 0;
 
 async function cargar() {
-  apartados = [];
+  const apartados = [];
   await Promise.all(PAGINAS.map(async ([url, pagina], orden) => {
     const doc = new DOMParser().parseFromString(await (await fetch(url)).text(), 'text/html');
     let actual = { url, pagina, orden, titulo: pagina, texto: '' };
@@ -216,6 +216,7 @@ async function cargar() {
     }
   }));
   for (const a of apartados) { a.t = llano(a.titulo); a.c = llano(a.texto); }
+  return apartados;
 }
 
 function buscar() {
@@ -248,7 +249,13 @@ function buscar() {
   });
 }
 
-$('buscar').addEventListener('focus', async () => { if (!apartados) { await cargar(); buscar(); } });
+// Se cargan una sola vez, la primera vez que se usa el buscador
+let cargando = null;
+$('buscar').addEventListener('focus', async () => {
+  cargando ??= cargar();
+  apartados = await cargando;
+  buscar();
+});
 $('buscar').addEventListener('input', buscar);
 $('buscar').addEventListener('keydown', (e) => {
   const enlaces = [...$('hallazgos').querySelectorAll('a')];

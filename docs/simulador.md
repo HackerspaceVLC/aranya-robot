@@ -40,4 +40,4 @@ lleva el robot, ejecutada en el ordenador, y aquí solo se reproducen. Lo que el
 sabe es lo que pasa en el mundo real: que los pies resbalen, que un servo no pueda con el peso
 o que la calibración no sea perfecta.
 
-<script src="simulador.js"></script>
+<script type="module" src="simulador.js"></script>
