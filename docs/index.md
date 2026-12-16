@@ -1,6 +1,6 @@
 # El robot Aranya
 
-Aranya es un robot cuadrúpedo impreso en 3D: cuatro patas con tres servos cada una (cadera,
+Aranya es un robot cuadrúpedo impreso en 3D (el [Quadrupedal Spider Robot](https://makerworld.com/es/models/1468666-quadrupedal-spider-robot) de MakerWorld): cuatro patas con tres servos cada una (cadera,
 muslo y rodilla) y un Arduino Nano. Se programa con PlatformIO y la librería `Aranya`, que tiene
 órdenes sencillas (`avanzar`, `girarIzquierda`, `saludar`) y también control en milímetros y
 en grados.
@@ -38,7 +38,7 @@ uno. Solo hace falta una vez: se guarda en la memoria del Arduino.
    agrandada, donde 47 es lo que midió la barra.
    ![Plantilla de calibrar: contorno del cuerpo, diagonales y un círculo para cada pie](calibracion-a4.svg)
 3. **Tumba el robot encima**, con el cuerpo apoyado en su contorno.
-4. **Abre la [web de control](https://aranya.hackvlc.es)** y pulsa Conectar.
+4. **Abre la [web de control](control.html)** y pulsa Conectar.
 5. **Corrige cada servo** con su deslizador hasta que cada pata siga su diagonal y cada pie
    toque el suelo en el centro de su círculo. Esa es la **pose de calibrar**.
 6. **Pulsa Probar** en cada articulación: la cadera debe girar en antihorario vista desde
@@ -87,7 +87,7 @@ Hay tres niveles, de más fácil a control total:
    cinemática inversa calcula los ángulos.
 3. **Control total:** `articulacion()` en grados y `servo()` directo.
 
-En las [recetas](recetas.md) está cómo hacer cosas concretas y en la
+En el [simulador](simulador.md) se ve lo que hace cada orden, en las [recetas](recetas.md) está cómo hacer cosas concretas y en la
 [referencia](referencia.md) todas las órdenes una por una.
 
 ## Medidas
@@ -103,3 +103,8 @@ De eje a eje, en milímetros:
 | Del suelo al eje del muslo con el cuerpo apoyado | 20 |
 
 Si tu robot es distinto, [se cambian sin tocar la librería](recetas.md#mi-robot-tiene-otras-medidas).
+
+## Créditos
+
+- **Diseño 3D del robot:** [Quadrupedal Spider Robot](https://makerworld.com/es/models/1468666-quadrupedal-spider-robot), publicado en MakerWorld. Las piezas no están en este repositorio: se descargan de allí.
+- **Librería, web de control y documentación:** [Hackerspace Valencia](https://hackvlc.es).

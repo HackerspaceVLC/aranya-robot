@@ -90,6 +90,8 @@
   .pasar a.sig { text-align: right; }
   .pasar small { display: block; color: var(--flojo); font-weight: 400; font-size: 13px; }
 
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--borde); color: var(--flojo); font-size: 14px; }
+
   @media (max-width: 860px) {
     .pagina { grid-template-columns: minmax(0, 1fr); }
     aside { display: none; }
@@ -101,19 +103,19 @@
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   @media print {
     :root { color-scheme: light; --fondo: #fff; --caja: #f4f5f7; --borde: #d0d4db; --texto: #111; --flojo: #555; --azul: #1558d6; }
-    .barra, aside, .copiar, .pasar { display: none; }
+    .barra, aside, .copiar, .pasar, footer { display: none; }
     .pagina { display: block; }
     .highlight * { color: inherit !important; }
   }
 </style>
 
-{% assign paginas = "robot.md|El robot,recetas.md|Recetas,referencia.md|Referencia" | split: "," %}
+{% assign paginas = "index.md|El robot,simulador.md|Simulador,recetas.md|Recetas,referencia.md|Referencia" | split: "," %}
 <header class="barra">
   <a class="marca" href="./">Aranya</a>
   <nav>
     {% for p in paginas %}{% assign d = p | split: "|" %}<a href="{{ d[0] | replace: '.md', '.html' }}"{% if page.name == d[0] %} class="aqui" aria-current="page"{% endif %}>{{ d[1] }}</a>
     {% endfor %}<a href="https://github.com/HackerspaceVLC/aranya-robot">GitHub</a>
-    <a class="control" href="./">Abrir el control</a>
+    <a class="control" href="control">Abrir el control</a>
   </nav>
   <div class="busca">
     <input id="buscar" type="search" placeholder="Buscar ( / )" aria-label="Buscar en la documentación" autocomplete="off">
@@ -135,6 +137,10 @@
       {% if a %}<a href="{{ a[0] | replace: '.md', '.html' }}"><small>Anterior</small>{{ a[1] }}</a>{% else %}<span style="flex:1"></span>{% endif %}
       {% if s %}<a class="sig" href="{{ s[0] | replace: '.md', '.html' }}"><small>Siguiente</small>{{ s[1] }}</a>{% else %}<span style="flex:1"></span>{% endif %}
     </div>
+    <footer>
+      Librería y documentación del <a href="https://hackvlc.es">Hackerspace Valencia</a>.
+      Diseño 3D del robot: <a href="https://makerworld.com/es/models/1468666-quadrupedal-spider-robot">Quadrupedal Spider Robot</a>, publicado en MakerWorld.
+    </footer>
   </main>
 </div>
 
@@ -156,6 +162,8 @@ for (const h of titulos) {
   ancla.setAttribute('aria-label', `Enlace a ${h.textContent}`);
   h.append(ancla);
 }
+
+if (!titulos.length) document.querySelector('aside').style.visibility = 'hidden';
 
 // Marca en el indice el apartado que se esta leyendo
 function marcar() {
@@ -202,6 +210,7 @@ async function cargar() {
     apartados.push(actual);
     for (const el of doc.querySelector('main').children) {
       if (el.className === 'pasar') break;
+      if (/^(STYLE|SCRIPT)$/.test(el.tagName)) continue;
       if (/^H[23]$/.test(el.tagName) && el.id) apartados.push(actual = { url: `${url}#${el.id}`, pagina, orden, titulo: el.textContent, texto: '' });
       else if (el.tagName !== 'H1') actual.texto += ` ${el.textContent.replace(/\s+/g, ' ')}`;
     }

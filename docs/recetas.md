@@ -23,7 +23,7 @@ PlatformIO la descarga sola la primera vez que compilas. Si al subir da error de
 sincronización, tu Nano tiene el arranque nuevo: cambia `board` a `nanoatmega328new`.
 
 El robot tiene que estar calibrado antes (una sola vez, se guarda en el Arduino): está
-explicado en el [README](https://github.com/HackerspaceVLC/aranya-robot#primero-calibrar).
+explicado en el [manual del robot](index.md#calibrar).
 
 ## Mi primer programa
 
@@ -200,7 +200,7 @@ Se ve con `pio device monitor`.
 
 Sube el firmware de control (desde este repositorio): `pio run -e calibrar -t upload`.
 
-- **Con botones:** abre la [web de control](https://aranya.hackvlc.es) en Chrome, Edge o Vivaldi y pulsa Conectar.
+- **Con botones:** abre la [web de control](control.html) en Chrome, Edge o Vivaldi y pulsa Conectar.
 - **Con un programa:** manda líneas de texto por el puerto serie a 115200 baudios. La lista
   completa está en la [referencia](referencia.md#órdenes-por-el-puerto-serie).
 

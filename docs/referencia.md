@@ -236,7 +236,7 @@ delante, z hacia arriba.
 ## Órdenes por el puerto serie
 
 Con el firmware de calibrar subido (`pio run -e calibrar -t upload`) el robot obedece órdenes
-de texto a 115200 baudios. Es lo que usa la [web de control](https://aranya.hackvlc.es) (`docs/index.html`), y sirve para mandarlo
+de texto a 115200 baudios. Es lo que usa la [web de control](control.html), y sirve para mandarlo
 desde Python, una Raspberry Pi o lo que sea.
 
 Cada orden es una línea: `#`, una letra y números separados por espacios.
