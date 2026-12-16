@@ -16,9 +16,16 @@ En el `platformio.ini` de un proyecto para Arduino Nano:
 lib_deps = https://github.com/HackerspaceVLC/aranya-robot.git
 ```
 
-La herramienta gráfica para calibrar y controlar el robot (`control.html`, se abre con Chrome,
-Edge o Vivaldi sin instalar nada), el firmware de control ya compilado y la plantilla de calibrar
-se descargan de las [releases](https://github.com/HackerspaceVLC/aranya-robot/releases/latest).
+## Web de calibración y control
+
+**<https://hackerspacevlc.github.io/aranya-robot/herramientas/control.html>**
+
+Se abre con Chrome, Edge o Vivaldi, sin instalar nada: calibra con deslizadores, mueve el robot,
+ajusta la forma de andar y deja mover cada articulación en grados y cada pie en milímetros.
+El Arduino tiene que tener subido el firmware de control (`pio run -e calibrar -t upload`).
+
+La misma página, el firmware de control ya compilado y la plantilla de calibrar también se
+descargan de las [releases](https://github.com/HackerspaceVLC/aranya-robot/releases/latest).
 
 ## Cableado
 
@@ -51,10 +58,9 @@ Con `a`/`d` eliges servo (se menea), con `w`/`s` lo corriges, con `t` pruebas ha
 (la cadera en antihorario vista desde arriba, el muslo sube, la rodilla se abre) y con `i` lo
 inviertes si va al revés. `g` guarda.
 
-Más cómodo: abre `herramientas/control.html` en Chrome, Edge o Vivaldi con ese mismo firmware
-subido y pulsa Conectar. Calibra con deslizadores, mueve el robot, ajusta la forma de andar y deja
-mover cada articulación en grados y cada pie en milímetros. La página y `pio` no pueden usar el
-puerto a la vez: cierra la pestaña antes de subir un programa.
+Más cómodo: abre la [web de calibración y control](https://hackerspacevlc.github.io/aranya-robot/herramientas/control.html) con ese mismo firmware subido y pulsa
+Conectar. La página y `pio` no pueden usar el puerto a la vez: cierra la pestaña antes de subir
+un programa.
 
 Si un servo queda a más de unos 45 grados de ajuste, mejor desatornilla su brazo y encájalo más
 cerca: cerca de sus topes el servo zumba y le falta recorrido.

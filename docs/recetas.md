@@ -219,7 +219,7 @@ Se ve con `pio device monitor`.
 
 Sube el firmware de control (desde este repositorio): `pio run -e calibrar -t upload`.
 
-- **Con botones:** abre `herramientas/control.html` en Chrome, Edge o Vivaldi y pulsa Conectar.
+- **Con botones:** abre la [web de control](https://hackerspacevlc.github.io/aranya-robot/herramientas/control.html) en Chrome, Edge o Vivaldi y pulsa Conectar.
 - **Con un programa:** manda líneas de texto por el puerto serie a 115200 baudios. La lista
   completa está en la [referencia](referencia.md#órdenes-por-el-puerto-serie).
 
