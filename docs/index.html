@@ -9,6 +9,10 @@
   body { margin: 0; padding: 16px; background: var(--fondo); color: var(--texto); font: 14px/1.4 system-ui, sans-serif; }
   header { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
   h1 { font-size: 18px; margin: 0 8px 0 0; }
+  a { color: var(--azul); }
+  header nav { display: flex; gap: 4px; margin-left: auto; }
+  header nav a { color: var(--flojo); text-decoration: none; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+  header nav a:hover { color: var(--texto); background: var(--caja); }
   h2 { font-size: 13px; margin: 0 0 8px; color: var(--flojo); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
   h3 { font-size: 14px; margin: 0 0 8px; }
   #estado { color: var(--flojo); }
@@ -41,6 +45,12 @@
   <h1>Aranya</h1>
   <button id="conectar" class="principal">Conectar</button>
   <span id="estado">Sin conectar. Hace falta Chrome o Edge y el firmware de calibrar (pio run -e calibrar -t upload).</span>
+  <nav>
+    <a href="https://aranya.hackvlc.es/robot.html">El robot</a>
+    <a href="https://aranya.hackvlc.es/recetas.html">Recetas</a>
+    <a href="https://aranya.hackvlc.es/referencia.html">Referencia</a>
+    <a href="https://github.com/HackerspaceVLC/aranya-robot">GitHub</a>
+  </nav>
 </header>
 
 <section>
@@ -94,7 +104,7 @@ const PARTES = ['Cadera', 'Muslo', 'Rodilla'];
 const EJES = ['Derecha', 'Adelante', 'Arriba'];
 const MODOS = {
   calibrar: {
-    explica: 'Con el robot tumbado sobre la plantilla (docs/calibracion-a4.pdf), el cuerpo apoyado en su contorno, corrige cada servo hasta que cada pata siga su diagonal y cada pie toque el suelo en su círculo. "Probar" mueve la articulación: la cadera debe girar en antihorario vista desde arriba, el muslo subir y la rodilla abrirse. Si va al revés, marca "Invertido". Guarda al acabar. "Exportar" baja la calibración a un archivo y "Importar" la recupera.',
+    explica: 'Con el robot tumbado sobre la <a href="calibracion-a4.pdf">plantilla</a>, el cuerpo apoyado en su contorno, corrige cada servo hasta que cada pata siga su diagonal y cada pie toque el suelo en su círculo. "Probar" mueve la articulación: la cadera debe girar en antihorario vista desde arriba, el muslo subir y la rodilla abrirse. Si va al revés, marca "Invertido". Guarda al acabar. "Exportar" baja la calibración a un archivo y "Importar" la recupera.',
     acciones: [['Exportar', 'exportar'], ['Importar', 'importar'], ['Pose de calibrar', 'R'], ['Guardar', 'G', 'principal'], ['Borrar calibración', 'B', 'peligro']],
   },
   angulos: {
@@ -226,7 +236,7 @@ function importar() {
 
 // Dibuja las cuatro patas como se ven desde arriba: delante arriba, derecha a la derecha
 function montar() {
-  $('explica').textContent = MODOS[modo].explica;
+  $('explica').innerHTML = MODOS[modo].explica;
   $('acciones').innerHTML = MODOS[modo].acciones
     .map(([texto, orden, clase = '']) => `<button data-orden="${orden}" class="${clase}">${texto}</button>`).join('');
   $('patas').innerHTML = [3, 0, 2, 1].map((p) => `<div class="pata"><h3>${PATAS[p]}</h3>${[0, 1, 2].map((a) => {

@@ -3,25 +3,6 @@
 Cómo hacer cosas concretas. Cada orden está explicada con detalle en la
 [referencia](referencia.md).
 
-- [Usar la librería en un proyecto nuevo](#usar-la-librería-en-un-proyecto-nuevo)
-- [Mi primer programa](#mi-primer-programa)
-- [Andar en cuadrado](#andar-en-cuadrado)
-- [Ir más despacio o más rápido](#ir-más-despacio-o-más-rápido)
-- [Dar pasos más largos o más cortos](#dar-pasos-más-largos-o-más-cortos)
-- [Agacharse y estirarse](#agacharse-y-estirarse)
-- [Bailar sin mover los pies](#bailar-sin-mover-los-pies)
-- [Levantar una pata](#levantar-una-pata)
-- [Andar en curva](#andar-en-curva)
-- [Esperar sin quemar los servos](#esperar-sin-quemar-los-servos)
-- [Que no se apague sola](#que-no-se-apague-sola)
-- [Saber si un movimiento no llega](#saber-si-un-movimiento-no-llega)
-- [Mover una sola articulación](#mover-una-sola-articulación)
-- [Ver dónde están los pies](#ver-dónde-están-los-pies)
-- [Mandarlo desde el ordenador](#mandarlo-desde-el-ordenador)
-- [Tengo los servos en otros pines](#tengo-los-servos-en-otros-pines)
-- [Mi robot tiene otras medidas](#mi-robot-tiene-otras-medidas)
-- [Algo va mal](#algo-va-mal)
-
 Todos los trozos de código van dentro de un programa como el de
 [Mi primer programa](#mi-primer-programa), con `robot.empezar()` ya hecho.
 
@@ -42,7 +23,7 @@ PlatformIO la descarga sola la primera vez que compilas. Si al subir da error de
 sincronización, tu Nano tiene el arranque nuevo: cambia `board` a `nanoatmega328new`.
 
 El robot tiene que estar calibrado antes (una sola vez, se guarda en el Arduino): está
-explicado en el [README](../README.md#primero-calibrar).
+explicado en el [README](https://github.com/HackerspaceVLC/aranya-robot#primero-calibrar).
 
 ## Mi primer programa
 
@@ -219,7 +200,7 @@ Se ve con `pio device monitor`.
 
 Sube el firmware de control (desde este repositorio): `pio run -e calibrar -t upload`.
 
-- **Con botones:** abre la [web de control](https://aranya.hackvlc.es/herramientas/control.html) en Chrome, Edge o Vivaldi y pulsa Conectar.
+- **Con botones:** abre la [web de control](https://aranya.hackvlc.es) en Chrome, Edge o Vivaldi y pulsa Conectar.
 - **Con un programa:** manda líneas de texto por el puerto serie a 115200 baudios. La lista
   completa está en la [referencia](referencia.md#órdenes-por-el-puerto-serie).
 

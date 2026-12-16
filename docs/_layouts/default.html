@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }} - Aranya</title>
+<style>
+  :root { color-scheme: dark; --fondo: #14161a; --caja: #1e2127; --borde: #333842; --texto: #e6e8ec; --flojo: #9aa1ad; --azul: #6aa5ff; --rojo: #e5484d; --barra: 57px; }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: calc(var(--barra) + 20px); scroll-behavior: smooth; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font: 16px/1.65 system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--azul); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; border-radius: 4px; }
+
+  /* Barra de arriba */
+  .barra { position: sticky; top: 0; z-index: 10; height: var(--barra); display: flex; align-items: center; gap: 24px; padding: 0 24px; background: rgb(20 22 26 / .88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--borde); }
+  .marca { font-size: 18px; font-weight: 700; color: var(--texto); }
+  .marca:hover { text-decoration: none; }
+  .barra nav { display: flex; gap: 4px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .barra nav a { color: var(--flojo); font-size: 14px; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+  .barra nav a:hover { color: var(--texto); background: var(--caja); text-decoration: none; }
+  .barra nav a.aqui { color: var(--texto); background: var(--caja); }
+  .barra nav .control { color: #0b1220; background: var(--azul); font-weight: 600; }
+  .barra nav .control:hover { color: #0b1220; background: #8ab9ff; }
+
+  /* Buscador */
+  .busca { position: relative; }
+  .busca input { width: 220px; font: inherit; font-size: 14px; color: var(--texto); background: var(--caja); border: 1px solid var(--borde); border-radius: 6px; padding: 6px 10px; }
+  .busca input::placeholder { color: var(--flojo); }
+  .busca input:focus { outline: none; border-color: var(--azul); }
+  #hallazgos { position: absolute; right: 0; top: calc(100% + 8px); width: min(440px, calc(100vw - 32px)); max-height: 70vh; overflow-y: auto; margin: 0; padding: 6px; list-style: none; background: var(--caja); border: 1px solid var(--borde); border-radius: 10px; box-shadow: 0 12px 32px rgb(0 0 0 / .5); }
+  #hallazgos:empty { display: none; }
+  #hallazgos a { display: block; padding: 8px 10px; border-radius: 6px; color: var(--texto); }
+  #hallazgos a:hover, #hallazgos a.elegido { background: #2a2f38; text-decoration: none; }
+  #hallazgos small { display: block; color: var(--flojo); font-size: 13px; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #hallazgos .nada { padding: 8px 10px; color: var(--flojo); font-size: 14px; }
+
+  /* Pagina: indice a la izquierda, texto a la derecha */
+  .pagina { display: grid; grid-template-columns: 232px minmax(0, 760px); gap: 56px; max-width: 1096px; margin: 0 auto; padding: 0 24px; }
+  aside { position: sticky; top: var(--barra); align-self: start; max-height: calc(100vh - var(--barra)); overflow-y: auto; padding: 36px 0 24px; font-size: 14px; scrollbar-width: thin; }
+  aside h2 { font-size: 12px; margin: 0 0 8px; padding-left: 13px; color: var(--flojo); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+  aside a { display: block; padding: 4px 12px; color: var(--flojo); border-left: 1px solid var(--borde); line-height: 1.4; }
+  aside a.sub { padding-left: 24px; font-size: 13px; }
+  aside a:hover { color: var(--texto); text-decoration: none; }
+  aside a.aqui { color: var(--azul); border-left-color: var(--azul); }
+
+  /* Texto */
+  main { padding: 36px 0 96px; min-width: 0; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 20px; letter-spacing: -.01em; }
+  main h2 { font-size: 23px; line-height: 1.3; margin: 52px 0 14px; padding-top: 28px; border-top: 1px solid var(--borde); }
+  main h3 { font-size: 17px; line-height: 1.4; margin: 30px 0 8px; }
+  main h3 code { font-size: 16px; }
+  main p, main ul, main ol { margin: 0 0 16px; }
+  main ul, main ol { padding-left: 22px; }
+  main li { margin: 5px 0; }
+  main li::marker { color: var(--flojo); }
+  main img { display: block; max-width: min(100%, 380px); margin: 20px 0; border-radius: 10px; border: 1px solid var(--borde); background: #fff; }
+  .ancla { margin-left: 8px; color: var(--borde); font-weight: 400; opacity: 0; }
+  :is(h2, h3):hover .ancla, .ancla:focus { opacity: 1; }
+  .ancla:hover { color: var(--azul); text-decoration: none; }
+
+  /* Codigo */
+  code { font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  :not(pre) > code { background: var(--caja); border: 1px solid var(--borde); border-radius: 5px; padding: 1px 5px; white-space: nowrap; }
+  a > code { color: var(--azul); }
+  .highlighter-rouge { position: relative; margin: 0 0 20px; }
+  pre { margin: 0; padding: 14px 16px; overflow-x: auto; background: var(--caja); border: 1px solid var(--borde); border-radius: 10px; }
+  .copiar { position: absolute; top: 8px; right: 8px; font: inherit; font-size: 12px; color: var(--flojo); background: #2a2f38; border: 1px solid var(--borde); border-radius: 6px; padding: 3px 9px; cursor: pointer; opacity: 0; transition: opacity .15s; }
+  .highlighter-rouge:hover .copiar, .copiar:focus-visible { opacity: 1; }
+  .copiar:hover { color: var(--texto); border-color: var(--azul); }
+  .highlight :is(.c, .c1, .cm, .cp, .cpf) { color: #7d8594; }
+  .highlight :is(.k, .kt, .kd, .kn, .kr, .kc, .ow) { color: #c792ea; }
+  .highlight :is(.s, .s1, .s2, .sb, .se, .dl) { color: #a5d6a7; }
+  .highlight :is(.mi, .mf, .mh, .m, .il) { color: #f6b26b; }
+  .highlight :is(.nf, .nb, .na, .nl) { color: #82b1ff; }
+  .highlight :is(.nc, .nn) { color: #7fd6c2; }
+
+  /* Tablas */
+  .tabla { margin: 0 0 20px; overflow-x: auto; border: 1px solid var(--borde); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+  th { text-align: left; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--flojo); background: var(--caja); }
+  th, td { padding: 9px 14px; vertical-align: top; }
+  td { border-top: 1px solid var(--borde); }
+  tbody tr:hover { background: rgb(255 255 255 / .025); }
+
+  /* Anterior y siguiente */
+  .pasar { display: flex; gap: 12px; margin-top: 64px; }
+  .pasar a { flex: 1; padding: 14px 16px; border: 1px solid var(--borde); border-radius: 10px; color: var(--texto); font-weight: 600; }
+  .pasar a:hover { border-color: var(--azul); text-decoration: none; }
+  .pasar a.sig { text-align: right; }
+  .pasar small { display: block; color: var(--flojo); font-weight: 400; font-size: 13px; }
+
+  @media (max-width: 860px) {
+    .pagina { grid-template-columns: minmax(0, 1fr); }
+    aside { display: none; }
+    .barra { gap: 12px; padding: 0 16px; }
+    .pagina { padding: 0 16px; }
+    .busca input { width: 130px; }
+    h1 { font-size: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print {
+    :root { color-scheme: light; --fondo: #fff; --caja: #f4f5f7; --borde: #d0d4db; --texto: #111; --flojo: #555; --azul: #1558d6; }
+    .barra, aside, .copiar, .pasar { display: none; }
+    .pagina { display: block; }
+    .highlight * { color: inherit !important; }
+  }
+</style>
+
+{% assign paginas = "robot.md|El robot,recetas.md|Recetas,referencia.md|Referencia" | split: "," %}
+<header class="barra">
+  <a class="marca" href="./">Aranya</a>
+  <nav>
+    {% for p in paginas %}{% assign d = p | split: "|" %}<a href="{{ d[0] | replace: '.md', '.html' }}"{% if page.name == d[0] %} class="aqui" aria-current="page"{% endif %}>{{ d[1] }}</a>
+    {% endfor %}<a href="https://github.com/HackerspaceVLC/aranya-robot">GitHub</a>
+    <a class="control" href="./">Abrir el control</a>
+  </nav>
+  <div class="busca">
+    <input id="buscar" type="search" placeholder="Buscar ( / )" aria-label="Buscar en la documentación" autocomplete="off">
+    <ul id="hallazgos"></ul>
+  </div>
+</header>
+
+<div class="pagina">
+  <aside><h2>En esta página</h2><div id="indice"></div></aside>
+  <main>
+    <h1>{{ page.title }}</h1>
+    {{ content }}
+    <div class="pasar">
+      {% for p in paginas %}{% assign d = p | split: "|" %}{% if page.name == d[0] %}
+        {% assign i = forloop.index0 | minus: 1 %}{% assign j = forloop.index %}
+        {% unless forloop.first %}{% assign a = paginas[i] | split: "|" %}{% endunless %}
+        {% unless forloop.last %}{% assign s = paginas[j] | split: "|" %}{% endunless %}
+      {% endif %}{% endfor %}
+      {% if a %}<a href="{{ a[0] | replace: '.md', '.html' }}"><small>Anterior</small>{{ a[1] }}</a>{% else %}<span style="flex:1"></span>{% endif %}
+      {% if s %}<a class="sig" href="{{ s[0] | replace: '.md', '.html' }}"><small>Siguiente</small>{{ s[1] }}</a>{% else %}<span style="flex:1"></span>{% endif %}
+    </div>
+  </main>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const titulos = [...document.querySelectorAll('main h2[id], main h3[id]')];
+
+// Indice de la pagina, con enlace a cada apartado
+for (const h of titulos) {
+  const a = document.createElement('a');
+  a.href = `#${h.id}`;
+  a.textContent = h.textContent;
+  if (h.tagName === 'H3') a.className = 'sub';
+  $('indice').append(a);
+  const ancla = document.createElement('a');
+  ancla.className = 'ancla';
+  ancla.href = `#${h.id}`;
+  ancla.textContent = '#';
+  ancla.setAttribute('aria-label', `Enlace a ${h.textContent}`);
+  h.append(ancla);
+}
+
+// Marca en el indice el apartado que se esta leyendo
+function marcar() {
+  let actual = titulos[0];
+  for (const h of titulos) if (h.getBoundingClientRect().top < 120) actual = h;
+  for (const a of $('indice').children) {
+    const aqui = actual && a.hash === `#${actual.id}`;
+    if (aqui && !a.classList.contains('aqui')) a.scrollIntoView({ block: 'nearest' });
+    a.classList.toggle('aqui', aqui);
+  }
+}
+addEventListener('scroll', marcar, { passive: true });
+marcar();
+
+for (const t of document.querySelectorAll('main table')) {
+  const caja = document.createElement('div');
+  caja.className = 'tabla';
+  t.replaceWith(caja);
+  caja.append(t);
+}
+
+for (const bloque of document.querySelectorAll('.highlighter-rouge:has(pre)')) {
+  const b = document.createElement('button');
+  b.className = 'copiar';
+  b.textContent = 'Copiar';
+  b.onclick = async () => {
+    await navigator.clipboard.writeText(bloque.querySelector('pre').textContent);
+    b.textContent = 'Copiado';
+    setTimeout(() => (b.textContent = 'Copiar'), 1500);
+  };
+  bloque.append(b);
+}
+
+// Buscador: trocea las tres paginas por apartados y busca en ellas sin distinguir acentos
+const PAGINAS = [{% for p in paginas %}{% assign d = p | split: "|" %}['{{ d[0] | replace: ".md", ".html" }}', '{{ d[1] }}'],{% endfor %}];
+const llano = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+let apartados = null, elegido = 0;
+
+async function cargar() {
+  apartados = [];
+  await Promise.all(PAGINAS.map(async ([url, pagina], orden) => {
+    const doc = new DOMParser().parseFromString(await (await fetch(url)).text(), 'text/html');
+    let actual = { url, pagina, orden, titulo: pagina, texto: '' };
+    apartados.push(actual);
+    for (const el of doc.querySelector('main').children) {
+      if (el.className === 'pasar') break;
+      if (/^H[23]$/.test(el.tagName) && el.id) apartados.push(actual = { url: `${url}#${el.id}`, pagina, orden, titulo: el.textContent, texto: '' });
+      else if (el.tagName !== 'H1') actual.texto += ` ${el.textContent.replace(/\s+/g, ' ')}`;
+    }
+  }));
+  for (const a of apartados) { a.t = llano(a.titulo); a.c = llano(a.texto); }
+}
+
+function buscar() {
+  const palabras = llano($('buscar').value).split(/\s+/).filter(Boolean);
+  const lista = $('hallazgos');
+  lista.replaceChildren();
+  if (!palabras.length || !apartados) return;
+  const hallados = apartados
+    .filter((a) => palabras.every((p) => a.t.includes(p) || a.c.includes(p)))
+    .map((a) => ({ a, puntos: palabras.filter((p) => a.t.includes(p)).length }))
+    .sort((x, y) => y.puntos - x.puntos || x.a.orden - y.a.orden)
+    .slice(0, 8);
+  elegido = 0;
+  if (!hallados.length) {
+    const li = document.createElement('li');
+    li.className = 'nada';
+    li.textContent = 'No hay nada con esas palabras.';
+    return lista.append(li);
+  }
+  hallados.forEach(({ a }, i) => {
+    const li = document.createElement('li'), enlace = document.createElement('a'), resto = document.createElement('small');
+    enlace.href = a.url;
+    enlace.textContent = a.titulo;
+    if (i === 0) enlace.className = 'elegido';
+    const donde = Math.max(0, a.c.indexOf(palabras[0]) - 30);
+    resto.textContent = `${a.pagina} · ${donde ? '…' : ''}${a.texto.trim().slice(donde, donde + 90)}`;
+    enlace.append(resto);
+    li.append(enlace);
+    lista.append(li);
+  });
+}
+
+$('buscar').addEventListener('focus', async () => { if (!apartados) { await cargar(); buscar(); } });
+$('buscar').addEventListener('input', buscar);
+$('buscar').addEventListener('keydown', (e) => {
+  const enlaces = [...$('hallazgos').querySelectorAll('a')];
+  if (e.key === 'Escape') { $('buscar').value = ''; buscar(); $('buscar').blur(); }
+  if (!enlaces.length) return;
+  if (e.key === 'Enter') enlaces[elegido].click();
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  e.preventDefault();
+  elegido = (elegido + (e.key === 'ArrowDown' ? 1 : -1) + enlaces.length) % enlaces.length;
+  enlaces.forEach((a, i) => a.classList.toggle('elegido', i === elegido));
+  enlaces[elegido].scrollIntoView({ block: 'nearest' });
+});
+addEventListener('keydown', (e) => {
+  if (e.key === '/' && document.activeElement !== $('buscar')) { e.preventDefault(); $('buscar').focus(); }
+});
+addEventListener('click', (e) => {
+  if (!e.target.closest('.busca')) $('hallazgos').replaceChildren();
+  else if (e.target.closest('#hallazgos a')) { $('buscar').value = ''; $('hallazgos').replaceChildren(); }
+});
+</script>
+</html>

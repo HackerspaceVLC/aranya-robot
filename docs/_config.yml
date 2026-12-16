@@ -1,0 +1,6 @@
+# Web de aranya.hackvlc.es: index.html es la web de control y los .md son la documentacion,
+# que GitHub Pages viste con _layouts/default.html
+title: Aranya
+lang: es
+titles_from_headings:
+  strip_title: true

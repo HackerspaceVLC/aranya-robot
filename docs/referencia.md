@@ -3,18 +3,6 @@
 Todas las órdenes de la librería, una por una. Si buscas cómo hacer algo concreto, mira antes
 las [recetas](recetas.md).
 
-- [Lo básico](#lo-básico)
-- [Moverse](#moverse)
-- [Posturas y gestos](#posturas-y-gestos)
-- [Ajustes](#ajustes)
-- [Descanso de los servos](#descanso-de-los-servos)
-- [En milímetros](#en-milímetros)
-- [Control total](#control-total)
-- [Calibración](#calibración)
-- [Cinemática suelta](#cinemática-suelta)
-- [Nombres, ejes y ángulos](#nombres-ejes-y-ángulos)
-- [Órdenes por el puerto serie](#órdenes-por-el-puerto-serie)
-
 Todos los movimientos **esperan a terminar**: la siguiente línea de tu programa no empieza
 hasta que el robot acaba.
 
@@ -248,7 +236,7 @@ delante, z hacia arriba.
 ## Órdenes por el puerto serie
 
 Con el firmware de calibrar subido (`pio run -e calibrar -t upload`) el robot obedece órdenes
-de texto a 115200 baudios. Es lo que usa `herramientas/control.html`, y sirve para mandarlo
+de texto a 115200 baudios. Es lo que usa la [web de control](https://aranya.hackvlc.es) (`docs/index.html`), y sirve para mandarlo
 desde Python, una Raspberry Pi o lo que sea.
 
 Cada orden es una línea: `#`, una letra y números separados por espacios.

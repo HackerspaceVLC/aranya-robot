@@ -53,7 +53,7 @@ void probar(uint8_t cual) {
   mover(cual, 0);
 }
 
-// Ordenes de la interfaz grafica (herramientas/control.html): una linea "#letra numeros".
+// Ordenes de la interfaz grafica (docs/index.html, en https://aranya.hackvlc.es): una linea "#letra numeros".
 // Responde siempre con el estado: "E", los 12 ajustes, los servos invertidos en bits
 // y un 1 si la orden pidio algo que el robot no alcanza.
 void orden() {
