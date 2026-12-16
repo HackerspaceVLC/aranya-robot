@@ -16,10 +16,9 @@ En el `platformio.ini` de un proyecto para Arduino Nano:
 lib_deps = https://github.com/HackerspaceVLC/aranya-robot.git
 ```
 
-La herramienta gráfica para calibrar y controlar el robot se abre sin instalar nada en
-<https://hackerspacevlc.github.io/aranya-robot/herramientas/control.html> (Chrome, Edge o Vivaldi).
-El firmware de control ya compilado y la plantilla de calibrar se pueden descargar de las
-[releases](https://github.com/HackerspaceVLC/aranya-robot/releases).
+La herramienta gráfica para calibrar y controlar el robot (`control.html`, se abre con Chrome,
+Edge o Vivaldi sin instalar nada), el firmware de control ya compilado y la plantilla de calibrar
+se descargan de las [releases](https://github.com/HackerspaceVLC/aranya-robot/releases/latest).
 
 ## Cableado
 
