@@ -18,7 +18,7 @@ lib_deps = https://github.com/HackerspaceVLC/aranya-robot.git
 
 ## Web de calibración y control
 
-**<https://hackerspacevlc.github.io/aranya-robot/herramientas/control.html>**
+**<https://aranya.hackvlc.es/herramientas/control.html>**
 
 Se abre con Chrome, Edge o Vivaldi, sin instalar nada: calibra con deslizadores, mueve el robot,
 ajusta la forma de andar y deja mover cada articulación en grados y cada pie en milímetros.
@@ -58,7 +58,7 @@ Con `a`/`d` eliges servo (se menea), con `w`/`s` lo corriges, con `t` pruebas ha
 (la cadera en antihorario vista desde arriba, el muslo sube, la rodilla se abre) y con `i` lo
 inviertes si va al revés. `g` guarda.
 
-Más cómodo: abre la [web de calibración y control](https://hackerspacevlc.github.io/aranya-robot/herramientas/control.html) con ese mismo firmware subido y pulsa
+Más cómodo: abre la [web de calibración y control](https://aranya.hackvlc.es/herramientas/control.html) con ese mismo firmware subido y pulsa
 Conectar. La página y `pio` no pueden usar el puerto a la vez: cierra la pestaña antes de subir
 un programa.
 
