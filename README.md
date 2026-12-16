@@ -2,6 +2,25 @@
 
 Robot cuadrúpedo de 12 servos (3 por pata) con Arduino Nano, programado con PlatformIO.
 
+## Documentación
+
+- **[Recetas](docs/recetas.md):** cómo hacer cosas concretas (andar en cuadrado, levantar una pata, mandarlo desde el ordenador...) y qué mirar si algo va mal.
+- **[Referencia](docs/referencia.md):** todas las órdenes una por una, los ejes, los ángulos y las órdenes por el puerto serie.
+- Las cabeceras `lib/Aranya/src/Aranya.h` y `Cinematica.h` llevan la misma información en comentarios: el editor la enseña al pasar el ratón por una orden.
+
+## Usarla en tu proyecto
+
+En el `platformio.ini` de un proyecto para Arduino Nano:
+
+```ini
+lib_deps = https://github.com/HackerspaceVLC/aranya-robot.git
+```
+
+La herramienta gráfica para calibrar y controlar el robot se abre sin instalar nada en
+<https://hackerspacevlc.github.io/aranya-robot/herramientas/control.html> (Chrome, Edge o Vivaldi).
+El firmware de control ya compilado y la plantilla de calibrar se pueden descargar de las
+[releases](https://github.com/HackerspaceVLC/aranya-robot/releases).
+
 ## Cableado
 
 Pines 2 a 13, visto desde arriba en el sentido de las agujas del reloj y de dentro hacia fuera:
@@ -77,8 +96,8 @@ robot.caminar(30, 0, 10, 4);                // 4 pasos de 30 mm girando 10 grado
 
 **Control total:** `articulacion(pata, CADERA | MUSLO | RODILLA, grados)` mueve un servo con la
 calibración aplicada; `servo(n)` da el `Servo` tal cual; `pines(...)` cambia el cableado;
-`inversa()` y `directa()` son la cinemática suelta. Todo está explicado en
-`lib/Aranya/src/Aranya.h` y `Cinematica.h`.
+`inversa()` y `directa()` son la cinemática suelta. Todo está explicado en la
+[referencia](docs/referencia.md).
 
 ## Medidas
 

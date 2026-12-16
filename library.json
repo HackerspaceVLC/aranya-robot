@@ -1,0 +1,20 @@
+{
+  "name": "Aranya",
+  "version": "0.1.0",
+  "description": "Robot cuadrupedo de 12 servos con Arduino Nano: ordenes sencillas en español, cinematica inversa y calibracion",
+  "keywords": "robot, quadruped, spider, servo, cinematica",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HackerspaceVLC/aranya-robot.git"
+  },
+  "frameworks": "arduino",
+  "platforms": "atmelavr",
+  "headers": "Aranya.h",
+  "dependencies": {
+    "arduino-libraries/Servo": "^1.2.2"
+  },
+  "build": {
+    "srcDir": "lib/Aranya/src",
+    "includeDir": "lib/Aranya/src"
+  }
+}
