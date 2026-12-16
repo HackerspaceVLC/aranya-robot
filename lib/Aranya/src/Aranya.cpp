@@ -85,7 +85,8 @@ void Aranya::empezar() {
   // Arranca sentada: no se sabe donde estaban los servos, y asi el salto es pequeno.
   // De uno en uno para que el tiron de corriente no reinicie el Arduino.
   for (uint8_t p = 0; p < 4; p++) {
-    _meta[p] = _pie[p] = directa(p, calibrar());
+    _ang[p] = calibrar();
+    _meta[p] = _pie[p] = directa(p, _ang[p]);
   }
   _suelta = false;
   for (uint8_t p = 0; p < 4; p++) {

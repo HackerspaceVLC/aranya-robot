@@ -149,7 +149,9 @@ function recorrer(cuadros, m) {
       x = cs[0] - (cf[0] * Math.cos(g) - cf[1] * Math.sin(g));
       y = cs[1] - (cf[0] * Math.sin(g) + cf[1] * Math.cos(g));
     }
-    const mundo = ([px, py, pz]) => [x + px * Math.cos(g) - py * Math.sin(g), y + px * Math.sin(g) + py * Math.cos(g), pz - bajo];
+    // Copias de este cuadro: x, y, g siguen cambiando en los siguientes y `mundo` se usa al dibujar
+    const mx = x, my = y, cos = Math.cos(g), sen = Math.sin(g);
+    const mundo = ([px, py, pz]) => [mx + px * cos - py * sen, my + px * sen + py * cos, pz - bajo];
     suelo = pies.map((f, p) => (apoya[p] ? mundo(f) : null));
     // Margen: mm del centro del cuerpo al borde del poligono de apoyo (las patas van en horario)
     const en = [0, 1, 2, 3].filter((p) => apoya[p]).map((p) => pies[p]);
