@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aranya - control</title>
+<style>
+  :root { color-scheme: dark; --fondo: #14161a; --caja: #1e2127; --borde: #333842; --texto: #e6e8ec; --flojo: #9aa1ad; --azul: #6aa5ff; --rojo: #e5484d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: var(--fondo); color: var(--texto); font: 14px/1.4 system-ui, sans-serif; }
+  header { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+  h1 { font-size: 18px; margin: 0 8px 0 0; }
+  h2 { font-size: 13px; margin: 0 0 8px; color: var(--flojo); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  h3 { font-size: 14px; margin: 0 0 8px; }
+  #estado { color: var(--flojo); }
+  #estado.mal { color: var(--rojo); }
+  button { white-space: nowrap; font: inherit; color: var(--texto); background: #2a2f38; border: 1px solid var(--borde); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--azul); }
+  button:disabled { opacity: .4; cursor: default; }
+  button.principal { background: var(--azul); border-color: var(--azul); color: #0b1220; font-weight: 600; }
+  button.peligro { border-color: var(--rojo); color: var(--rojo); }
+  section { background: var(--caja); border: 1px solid var(--borde); border-radius: 10px; padding: 14px; margin-bottom: 16px; }
+  .fila { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .fila + .fila { margin-top: 10px; }
+  .pestanas button.activa { background: var(--azul); border-color: var(--azul); color: #0b1220; font-weight: 600; }
+  #patas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .pata { border: 1px solid var(--borde); border-radius: 8px; padding: 12px; }
+  .linea { display: grid; grid-template-columns: 96px 1fr 52px auto; gap: 8px; align-items: center; min-height: 34px; }
+  .linea small { color: var(--flojo); }
+  input[type=range] { width: 100%; margin: 0; accent-color: var(--azul); }
+  output { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .extras { display: flex; gap: 6px; align-items: center; }
+  .extras button { padding: 3px 8px; }
+  label { display: flex; gap: 4px; align-items: center; color: var(--flojo); white-space: nowrap; }
+  .mando { display: grid; grid-template-columns: repeat(3, 128px); gap: 6px; }
+  .ajustes { display: grid; grid-template-columns: 100px 220px 76px; gap: 8px; align-items: center; }
+  p.nota { color: var(--flojo); margin: 8px 0 0; }
+  @media (max-width: 800px) { #patas { grid-template-columns: 1fr; } }
+</style>
+
+<header>
+  <h1>Aranya</h1>
+  <button id="conectar" class="principal">Conectar</button>
+  <span id="estado">Sin conectar. Hace falta Chrome o Edge y el firmware de calibrar (pio run -e calibrar -t upload).</span>
+</header>
+
+<section>
+  <h2>Mover</h2>
+  <div class="fila" style="align-items:flex-start; gap:32px">
+    <div class="mando">
+      <button data-orden="M 0 0 G P">↺ Girar izq.</button>
+      <button data-orden="M L 0 0 P">▲ Avanzar</button>
+      <button data-orden="M 0 0 -G P">↻ Girar der.</button>
+      <button data-orden="M 0 -L 0 P">◀ Lateral</button>
+      <button data-orden="M -L 0 0 P">▼ Retroceder</button>
+      <button data-orden="M 0 L 0 P">▶ Lateral</button>
+    </div>
+    <div class="ajustes">
+      <span>Pasos</span><input type="range" id="pasos" min="1" max="10" value="1"><output for="pasos"></output>
+      <span>Velocidad</span><input type="range" id="velocidad" min="20" max="400" step="10" value="120" data-orden="V"><output for="velocidad"></output>
+      <span>Altura</span><input type="range" id="altura" min="20" max="90" value="50" data-orden="H"><output for="altura"></output>
+      <span>Largo del paso</span><input type="range" id="largo" min="10" max="80" step="5" value="25"><output for="largo"></output>
+      <span>Giro por paso</span><input type="range" id="giro" min="5" max="35" step="5" value="20"><output for="giro"></output>
+      <span>Levantar pie</span><input type="range" id="levanta" min="10" max="70" step="5" value="20"><output for="levanta"></output>
+      <span>Apartar cuerpo</span><input type="range" id="aparta" min="0" max="40" step="5" value="15"><output for="aparta"></output>
+      <span>Apagar tras</span><input type="range" id="descanso" min="0" max="120" step="10" value="30" data-orden="D"><output for="descanso"></output>
+    </div>
+    <div class="fila">
+      <button data-orden="P">Levantarse</button>
+      <button data-orden="S">Sentarse</button>
+      <button data-orden="W">Saludar</button>
+      <button data-orden="X" class="peligro">Soltar servos</button>
+      <button data-orden="O">Encender servos</button>
+    </div>
+  </div>
+  <p class="nota">Mientras el robot hace un movimiento no atiende otra orden: los botones se apagan hasta que acaba. Si pasa un rato quieto, se sienta y apaga los servos; se encienden solos con la siguiente orden.</p>
+</section>
+
+<section>
+  <div class="fila pestanas">
+    <button data-modo="calibrar" class="activa">Calibrar</button>
+    <button data-modo="angulos">Articulaciones (grados)</button>
+    <button data-modo="pies">Pies (mm)</button>
+    <span style="flex:1"></span>
+    <span id="acciones" class="fila"></span>
+  </div>
+  <p class="nota" id="explica"></p>
+  <div id="patas"></div>
+</section>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const PATAS = ['Delantera derecha', 'Trasera derecha', 'Trasera izquierda', 'Delantera izquierda'];
+const PARTES = ['Cadera', 'Muslo', 'Rodilla'];
+const EJES = ['Derecha', 'Adelante', 'Arriba'];
+const MODOS = {
+  calibrar: {
+    explica: 'Con el robot tumbado sobre la plantilla (docs/calibracion-a4.pdf), el cuerpo apoyado en su contorno, corrige cada servo hasta que cada pata siga su diagonal y cada pie toque el suelo en su círculo. "Probar" mueve la articulación: la cadera debe girar en antihorario vista desde arriba, el muslo subir y la rodilla abrirse. Si va al revés, marca "Invertido". Guarda al acabar.',
+    acciones: [['Pose de calibrar', 'R'], ['Guardar', 'G', 'principal'], ['Borrar calibración', 'B', 'peligro']],
+  },
+  angulos: {
+    explica: 'Ángulo de cada articulación, con la calibración ya aplicada. En 0 la pata va en diagonal, el muslo horizontal y la pierna vertical.',
+    acciones: [['De pie', 'P']],
+  },
+  pies: {
+    explica: 'Posición de cada pie respecto a su sitio de reposo. La cinemática inversa calcula los ángulos.',
+    acciones: [['De pie', 'P']],
+  },
+};
+
+let escritor = null, ocupado = false, modo = 'calibrar', ultima = '', listo = false;
+const ajuste = Array(12).fill(0), invertido = Array(12).fill(false);
+const angulo = Array(12).fill(0), pie = Array(12).fill(0);
+const cola = [];
+
+function avisar(texto, mal = false) {
+  $('estado').textContent = texto;
+  $('estado').className = mal ? 'mal' : '';
+}
+
+function bloquear() {
+  for (const el of document.querySelectorAll('section button, section input')) el.disabled = !escritor || ocupado;
+}
+
+// Una orden cada vez: la siguiente sale cuando el robot contesta con su estado.
+// De los deslizadores solo se guarda el ultimo valor pendiente, para no acumular retraso.
+function enviar(orden, clave) {
+  if (!escritor) return;
+  if (clave) {
+    const i = cola.findIndex((o) => o.clave === clave);
+    if (i >= 0) cola.splice(i, 1);
+  }
+  cola.push({ orden, clave });
+  siguiente();
+}
+
+function siguiente() {
+  if (ocupado || !cola.length) return;
+  ocupado = true;
+  if (!cola[0].clave) bloquear();
+  ultima = cola.shift().orden;
+  escritor.write(new TextEncoder().encode(`#${ultima}\n`));
+}
+
+function recibir(linea) {
+  if (linea.startsWith('LISTO')) {
+    listo = true;
+    ocupado = false;
+    cola.length = 0;
+    enviar('E');
+    return;
+  }
+  if (!linea.startsWith('E ')) return;
+  listo = true;
+  const n = linea.trim().split(' ').slice(1).map(Number);
+  for (let i = 0; i < 12; i++) {
+    ajuste[i] = n[i];
+    invertido[i] = !!(n[12] >> i & 1);
+  }
+  avisar(n[13] ? 'Conectado. Esa orden pedía algo que el robot no alcanza.'
+    : ultima === 'G' ? 'Guardado en la memoria del Arduino.' : 'Conectado.', !!n[13]);
+  ocupado = false;
+  bloquear();
+  pintar();
+  siguiente();
+}
+
+async function conectar() {
+  try {
+    const puerto = await navigator.serial.requestPort();
+    await puerto.open({ baudRate: 115200 });
+    escritor = puerto.writable.getWriter();
+    // Segun el adaptador USB, al abrir el puerto el Nano se reinicia (y avisa con "LISTO") o no:
+    // por si no, se le pregunta el estado cada segundo hasta que conteste
+    ocupado = true;
+    const llamar = setInterval(() => (listo || !escritor ? clearInterval(llamar) : escritor.write(new TextEncoder().encode('#E\n'))), 1000);
+    listo = false;
+    avisar('Conectado. El robot se está colocando...');
+    setTimeout(() => listo || avisar('El Arduino no contesta. Sube el firmware: pio run -e calibrar -t upload', true), 12000);
+    $('conectar').disabled = true;
+    const lector = puerto.readable.pipeThrough(new TextDecoderStream()).getReader();
+    let resto = '';
+    for (;;) {
+      const { value, done } = await lector.read();
+      if (done) break;
+      const lineas = (resto + value).split('\n');
+      resto = lineas.pop();
+      lineas.forEach(recibir);
+    }
+  } catch (e) {
+    avisar(`No se pudo conectar: ${e.message}`, true);
+  }
+  escritor = null;
+  $('conectar').disabled = false;
+  bloquear();
+}
+
+// Dibuja las cuatro patas como se ven desde arriba: delante arriba, derecha a la derecha
+function montar() {
+  $('explica').textContent = MODOS[modo].explica;
+  $('acciones').innerHTML = MODOS[modo].acciones
+    .map(([texto, orden, clase = '']) => `<button data-orden="${orden}" class="${clase}">${texto}</button>`).join('');
+  $('patas').innerHTML = [3, 0, 2, 1].map((p) => `<div class="pata"><h3>${PATAS[p]}</h3>${[0, 1, 2].map((a) => {
+    const n = p * 3 + a;
+    if (modo === 'calibrar') return `<div class="linea"><span>${PARTES[a]} <small>pin ${n + 2}</small></span>
+      <input type="range" min="-90" max="90" data-ajuste="${n}"><output></output>
+      <span class="extras"><label><input type="checkbox" data-invertir="${n}">Invertido</label><button data-orden="T ${n}">Probar</button></span></div>`;
+    if (modo === 'angulos') return `<div class="linea"><span>${PARTES[a]}</span>
+      <input type="range" min="-90" max="90" data-angulo="${n}"><output></output><span></span></div>`;
+    return `<div class="linea"><span>${EJES[a]}</span>
+      <input type="range" min="-60" max="80" data-pie="${n}"><output></output><span></span></div>`;
+  }).join('')}</div>`).join('');
+  bloquear();
+  pintar();
+}
+
+function pintar() {
+  for (const el of document.querySelectorAll('#patas input')) {
+    const d = el.dataset;
+    if (d.invertir) el.checked = invertido[d.invertir];
+    else if (el !== document.activeElement || !ocupado) {
+      el.value = d.ajuste ? ajuste[d.ajuste] : d.angulo ? angulo[d.angulo] : pie[d.pie];
+      el.nextElementSibling.value = `${el.value}${d.pie ? ' mm' : '°'}`;
+    }
+  }
+}
+
+document.addEventListener('input', (e) => {
+  const el = e.target, d = el.dataset, v = Number(el.value);
+  if (el.type !== 'range') return;
+  if (d.ajuste) { ajuste[d.ajuste] = v; enviar(`A ${d.ajuste} ${v}`, `A${d.ajuste}`); }
+  else if (d.angulo) { angulo[d.angulo] = v; enviar(`J ${d.angulo} ${v}`, `J${d.angulo}`); }
+  else if (d.pie) {
+    pie[d.pie] = v;
+    const p = Math.floor(d.pie / 3);
+    enviar(`F ${p} ${pie[p * 3]} ${pie[p * 3 + 1]} ${pie[p * 3 + 2]}`, `F${p}`);
+  } else if (d.orden) enviar(`${d.orden} ${v}`, d.orden);
+  else if (el.id === 'levanta' || el.id === 'aparta') enviar(`Z ${$('levanta').value} ${$('aparta').value}`, 'Z');
+  const salida = el.nextElementSibling;
+  salida.value = d.ajuste || d.angulo ? `${v}°` : d.pie ? `${v} mm` : el.id === 'pasos' ? v : el.id === 'velocidad' ? `${v} mm/s` : el.id === 'giro' ? `${v}°` : el.id === 'descanso' ? (v ? `${v} s` : 'nunca') : `${v} mm`;
+});
+
+document.addEventListener('change', (e) => {
+  if (e.target.dataset.invertir) enviar(`I ${e.target.dataset.invertir}`);
+});
+
+document.addEventListener('click', (e) => {
+  const d = e.target.dataset;
+  if (d.modo) {
+    modo = d.modo;
+    for (const b of document.querySelectorAll('.pestanas [data-modo]')) b.classList.toggle('activa', b === e.target);
+    montar();
+  } else if (e.target.tagName === 'BUTTON' && d.orden) {
+    if (d.orden === 'B' && !confirm('¿Borrar la calibración guardada?')) return;
+    // Lo que el robot recoloca por su cuenta deja de valer en los deslizadores
+    if ('RPSWOMB'.includes(d.orden[0])) { angulo.fill(0); pie.fill(0); }
+    enviar(d.orden.length === 1 ? d.orden : d.orden.replace('P', $('pasos').value).replace('L', $('largo').value).replace('G', $('giro').value));
+  }
+});
+
+$('conectar').onclick = conectar;
+if (!navigator.serial) avisar('Este navegador no puede hablar con el Arduino. Abre la página en Chrome o Edge.', true);
+for (const id of ['pasos', 'velocidad', 'altura', 'largo', 'giro', 'levanta', 'aparta', 'descanso']) $(id).dispatchEvent(new Event('input', { bubbles: true }));
+montar();
+</script>
+</html>
