@@ -42,7 +42,8 @@ function traducir(c) {
 
 // Ejecuta el codigo y devuelve los cuadros: los angulos de los 12 servos cada 40 ms
 export async function simular(codigo) {
-  modulo ??= WebAssembly.compileStreaming(fetch(new URL('aranya.wasm', import.meta.url)));
+  // Con la misma version (?v=) con la que se cargo este archivo
+  modulo ??= WebAssembly.compileStreaming(fetch(new URL(`aranya.wasm${new URL(import.meta.url).search}`, import.meta.url)));
   const cuadros = [], salida = [], avisos = [];
   let datos, cortado = false, vueltas = 0;
   const { exports: w } = await WebAssembly.instantiate(await modulo, { env: { cuadro() {

@@ -221,7 +221,8 @@ for (const bloque of document.querySelectorAll('.highlighter-rouge:has(pre)')) {
   s.className = 'simular';
   s.textContent = 'Simular';
   s.onclick = async () => {
-    const { montar } = await import('./simulador.js');
+    // La version cambia en cada despliegue: asi el navegador no se queda con un simulador viejo
+    const { montar } = await import('./simulador.js?v={{ site.time | date: "%s" }}');
     const caja = document.createElement('div');
     bloque.after(caja);
     montar(caja, codigo.trim());

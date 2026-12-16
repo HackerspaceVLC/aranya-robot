@@ -39,6 +39,6 @@ Lo que el simulador no sabe es lo que pasa en el mundo: que los pies resbalen, q
 pueda con el peso o que la calibración no sea perfecta.
 
 <script type="module">
-  import { montar } from './simulador.js';
+  import { montar } from './simulador.js?v={{ site.time | date: "%s" }}';
   montar(document.getElementById('simulador'), '', { ejemplos: true });
 </script>
