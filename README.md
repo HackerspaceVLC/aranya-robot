@@ -62,6 +62,10 @@ Más cómodo: abre la [web de calibración y control](https://hackerspacevlc.git
 Conectar. La página y `pio` no pueden usar el puerto a la vez: cierra la pestaña antes de subir
 un programa.
 
+Los botones Exportar e Importar de la web bajan la calibración a un archivo `.json` y la
+recuperan (después de importar hay que pulsar Guardar). La del robot del Hackerspace está en
+`calibraciones/hackerspace-1.json`; cada robot tiene la suya.
+
 Si un servo queda a más de unos 45 grados de ajuste, mejor desatornilla su brazo y encájalo más
 cerca: cerca de sus topes el servo zumba y le falta recorrido.
 

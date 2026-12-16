@@ -94,8 +94,8 @@ const PARTES = ['Cadera', 'Muslo', 'Rodilla'];
 const EJES = ['Derecha', 'Adelante', 'Arriba'];
 const MODOS = {
   calibrar: {
-    explica: 'Con el robot tumbado sobre la plantilla (docs/calibracion-a4.pdf), el cuerpo apoyado en su contorno, corrige cada servo hasta que cada pata siga su diagonal y cada pie toque el suelo en su círculo. "Probar" mueve la articulación: la cadera debe girar en antihorario vista desde arriba, el muslo subir y la rodilla abrirse. Si va al revés, marca "Invertido". Guarda al acabar.',
-    acciones: [['Pose de calibrar', 'R'], ['Guardar', 'G', 'principal'], ['Borrar calibración', 'B', 'peligro']],
+    explica: 'Con el robot tumbado sobre la plantilla (docs/calibracion-a4.pdf), el cuerpo apoyado en su contorno, corrige cada servo hasta que cada pata siga su diagonal y cada pie toque el suelo en su círculo. "Probar" mueve la articulación: la cadera debe girar en antihorario vista desde arriba, el muslo subir y la rodilla abrirse. Si va al revés, marca "Invertido". Guarda al acabar. "Exportar" baja la calibración a un archivo y "Importar" la recupera.',
+    acciones: [['Exportar', 'exportar'], ['Importar', 'importar'], ['Pose de calibrar', 'R'], ['Guardar', 'G', 'principal'], ['Borrar calibración', 'B', 'peligro']],
   },
   angulos: {
     explica: 'Ángulo de cada articulación, con la calibración ya aplicada. En 0 la pata va en diagonal, el muslo horizontal y la pierna vertical.',
@@ -111,6 +111,7 @@ let escritor = null, ocupado = false, modo = 'calibrar', ultima = '', listo = fa
 const ajuste = Array(12).fill(0), invertido = Array(12).fill(false);
 const angulo = Array(12).fill(0), pie = Array(12).fill(0);
 const cola = [];
+let nota = '';  // aviso que se enseña cuando el robot acaba lo que tiene en cola
 
 function avisar(texto, mal = false) {
   $('estado').textContent = texto;
@@ -157,7 +158,8 @@ function recibir(linea) {
     invertido[i] = !!(n[12] >> i & 1);
   }
   avisar(n[13] ? 'Conectado. Esa orden pedía algo que el robot no alcanza.'
-    : ultima === 'G' ? 'Guardado en la memoria del Arduino.' : 'Conectado.', !!n[13]);
+    : ultima === 'G' ? 'Guardado en la memoria del Arduino.' : !cola.length && nota || 'Conectado.', !!n[13]);
+  if (!cola.length) nota = '';
   ocupado = false;
   bloquear();
   pintar();
@@ -192,6 +194,34 @@ async function conectar() {
   escritor = null;
   $('conectar').disabled = false;
   bloquear();
+}
+
+function exportar() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ aranya: 'calibracion', ajustes: ajuste, invertidos: invertido }) + '\n'], { type: 'application/json' }));
+  a.download = 'aranya-calibracion.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// Manda al robot la calibracion de un archivo exportado. No la guarda: eso es el boton Guardar
+function importar() {
+  const archivo = document.createElement('input');
+  archivo.type = 'file';
+  archivo.accept = '.json,application/json';
+  archivo.onchange = async () => {
+    let c;
+    try { c = JSON.parse(await archivo.files[0].text()); } catch { c = null; }
+    const doce = (l, vale) => Array.isArray(l) && l.length === 12 && l.every(vale);
+    if (!c || !doce(c.ajustes, (v) => Number.isInteger(v) && v >= -90 && v <= 90) || !doce(c.invertidos, (v) => typeof v === 'boolean'))
+      return avisar('Ese archivo no es una calibración de Aranya.', true);
+    nota = 'Calibración importada. Pulsa Guardar para dejarla en el Arduino.';
+    for (let n = 0; n < 12; n++) {
+      if (c.invertidos[n] !== invertido[n]) enviar(`I ${n}`);
+      enviar(`A ${n} ${c.ajustes[n]}`);
+    }
+  };
+  archivo.click();
 }
 
 // Dibuja las cuatro patas como se ven desde arriba: delante arriba, derecha a la derecha
@@ -249,7 +279,9 @@ document.addEventListener('click', (e) => {
     modo = d.modo;
     for (const b of document.querySelectorAll('.pestanas [data-modo]')) b.classList.toggle('activa', b === e.target);
     montar();
-  } else if (e.target.tagName === 'BUTTON' && d.orden) {
+  } else if (d.orden === 'exportar') exportar();
+  else if (d.orden === 'importar') importar();
+  else if (e.target.tagName === 'BUTTON' && d.orden) {
     if (d.orden === 'B' && !confirm('¿Borrar la calibración guardada?')) return;
     // Lo que el robot recoloca por su cuenta deja de valer en los deslizadores
     if ('RPSWOMB'.includes(d.orden[0])) { angulo.fill(0); pie.fill(0); }
