@@ -22,7 +22,7 @@ void loop() {
 ## Documentación
 
 - **[El robot](docs/index.md):** qué hace falta, cableado, cómo calibrarlo y medidas.
-- **[Simulador](https://aranya.hackvlc.es/simulador.html):** el robot en 3D haciendo cada movimiento, con el código que lo produce.
+- **[Simulador](https://aranya.hackvlc.es/simulador.html):** escribe código y mira en 3D lo que haría el robot. Corre la librería de verdad, compilada para el navegador.
 - **[Recetas](docs/recetas.md):** cómo hacer cosas concretas (andar en cuadrado, levantar una pata, mandarlo desde el ordenador...) y qué mirar si algo va mal.
 - **[Referencia](docs/referencia.md):** todas las órdenes una por una, los ejes, los ángulos y las órdenes por el puerto serie.
 - Las cabeceras `lib/Aranya/src/Aranya.h` y `Cinematica.h` llevan la misma información en comentarios: el editor la enseña al pasar el ratón por una orden.
@@ -45,7 +45,8 @@ lib_deps = https://github.com/HackerspaceVLC/aranya-robot.git
 | `docs` | Lo que se publica en aranya.hackvlc.es: la documentación, el simulador, el panel de control (`control.html`) y la plantilla de calibrar |
 | `calibraciones` | Calibración del robot del Hackerspace, para importarla desde la web |
 | `scripts` | Generador de la plantilla de calibrar |
-| `test` | Pruebas en el ordenador, sin robot: `sh test/probar.sh`. `sh test/grabar.sh` regenera lo que reproduce el simulador |
+| `simulador` | La librería compilada a WebAssembly para el simulador de la web. `sh simulador/compilar.sh` la regenera (`docs/aranya.wasm`) cuando cambia la librería |
+| `test` | Pruebas en el ordenador, sin robot: `sh test/probar.sh` |
 
 Si un programa no sube, cambia `board` a `nanoatmega328new` en `platformio.ini`.
 

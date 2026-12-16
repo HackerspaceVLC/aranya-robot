@@ -75,6 +75,25 @@
   .highlight :is(.nf, .nb, .na, .nl) { color: #82b1ff; }
   .highlight :is(.nc, .nn) { color: #7fd6c2; }
 
+  /* Simulador */
+  .sim { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0 0 24px; }
+  .sim-ejemplos, .sim-mandos { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .sim button, .sim select, .simular { font: inherit; font-size: 14px; color: var(--texto); background: #2a2f38; border: 1px solid var(--borde); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  .sim button:hover:not(:disabled), .sim select:hover { border-color: var(--azul); }
+  .sim button:disabled { opacity: .5; cursor: default; }
+  .sim button.activa, .sim .sim-ejecutar { background: var(--azul); border-color: var(--azul); color: #0b1220; font-weight: 600; }
+  .sim-codigo { display: block; width: 100%; resize: vertical; padding: 14px 16px; color: var(--texto); background: var(--caja); border: 1px solid var(--borde); border-radius: 10px; font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 2; white-space: pre; overflow-x: auto; }
+  .sim-codigo:focus { outline: none; border-color: var(--azul); }
+  .sim-lienzo { display: block; width: 100%; aspect-ratio: 16 / 10; background: #101216; border: 1px solid var(--borde); border-radius: 10px; cursor: grab; touch-action: none; }
+  .sim-lienzo:active { cursor: grabbing; }
+  .sim-linea { flex: 1; min-width: 120px; accent-color: var(--azul); }
+  .sim-pausa { min-width: 84px; }
+  main p.sim-estado { margin: 0; min-height: 26px; color: var(--flojo); font-size: 14px; }
+  .sim-estado.mal { color: var(--rojo); }
+  .sim-salida { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; max-height: 160px; overflow-y: auto; }
+  .simular { position: absolute; top: 8px; right: 78px; font-size: 12px; padding: 3px 9px; color: #0b1220; background: var(--azul); border-color: var(--azul); font-weight: 600; }
+  .simular:hover { background: #8ab9ff; }
+
   /* Tablas */
   .tabla { margin: 0 0 20px; overflow-x: auto; border: 1px solid var(--borde); border-radius: 10px; }
   table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
@@ -103,7 +122,7 @@
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   @media print {
     :root { color-scheme: light; --fondo: #fff; --caja: #f4f5f7; --borde: #d0d4db; --texto: #111; --flojo: #555; --azul: #1558d6; }
-    .barra, aside, .copiar, .pasar, footer { display: none; }
+    .barra, aside, .copiar, .simular, .pasar, footer { display: none; }
     .pagina { display: block; }
     .highlight * { color: inherit !important; }
   }
@@ -195,6 +214,21 @@ for (const bloque of document.querySelectorAll('.highlighter-rouge:has(pre)')) {
     setTimeout(() => (b.textContent = 'Copiar'), 1500);
   };
   bloque.append(b);
+  // El codigo del robot se puede probar ahi mismo: el simulador se abre debajo, con el codigo editable
+  const codigo = bloque.querySelector('pre').textContent;
+  if (!bloque.classList.contains('language-cpp') || !codigo.includes('robot.') || codigo.includes('robot.servo(')) continue;
+  const s = document.createElement('button');
+  s.className = 'simular';
+  s.textContent = 'Simular';
+  s.onclick = async () => {
+    const { montar } = await import('./simulador.js');
+    const caja = document.createElement('div');
+    bloque.after(caja);
+    montar(caja, codigo.trim());
+    s.remove();
+    caja.querySelector('.sim-codigo').focus({ preventScroll: true });
+  };
+  bloque.append(s);
 }
 
 // Buscador: trocea las tres paginas por apartados y busca en ellas sin distinguir acentos

@@ -11,7 +11,7 @@ using std::min;
 
 extern void (*alEsperar)();  // la prueba mira el robot en cada delay()
 extern unsigned long reloj;
-inline unsigned long millis() { return reloj++; }
+inline unsigned long millis() { return reloj; }
 inline void delay(unsigned long ms) {
   reloj += ms;
   if (alEsperar) alEsperar();

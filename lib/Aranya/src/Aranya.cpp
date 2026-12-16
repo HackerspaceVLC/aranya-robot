@@ -66,13 +66,15 @@ void Aranya::descanso(uint16_t segundos) { _descanso = segundos; }
 
 void Aranya::esperar(unsigned long ms) {
   unsigned long inicio = millis();
-  do {
+  for (;;) {
     // Sujetar el peso calienta los servos: tras un rato quieta se sienta y los apaga
     if (!_suelta && _descanso && millis() - _ultimo > _descanso * 1000UL) {
       sentarse();
       soltar();
     }
-  } while (millis() - inicio < ms);
+    if (millis() - inicio >= ms) return;
+    delay(1);
+  }
 }
 
 void Aranya::empezar() {
