@@ -76,6 +76,10 @@ robot.avanzar(3);
 Los tres números son el largo del paso, lo que sube el pie y lo que se aparta el cuerpo de la
 pata que levanta. Si con pasos largos el robot se vence hacia la pata levantada, sube el tercero.
 
+En un suelo liso se puede ir casi el doble de rápido con el mismo equilibrio: pasos largos y el pie
+bajo. Con `zancadas(50, 12, 15)` avanza unos 12 mm por segundo en vez de 6,5, a la misma velocidad de
+los pies.
+
 ## Agacharse y estirarse
 
 ```cpp
