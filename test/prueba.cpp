@@ -48,7 +48,7 @@ static void comprobar(const char* nombre, void (*accion)()) {
   float gMin = (usMin - 544) * 180 / 1856, gMax = (usMax - 544) * 180 / 1856;
   printf("%-18s margen %5.1f mm   servos %3.0f a %3.0f grados\n", nombre, margenMinimo, gMin, gMax);
   assert(!robot.fueraDeAlcance());
-  assert(margenMinimo > 10);
+  assert(margenMinimo > 15);
   assert(gMin > 5 && gMax < 175);
   for (int p = 0; p < 4; p++) {  // acaba donde empezo
     Punto a = robot.posicion(p), r = robot.reposo(p);

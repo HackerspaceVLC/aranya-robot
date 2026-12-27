@@ -13,9 +13,10 @@ static const uint8_t MAGIA = 0xA7;     // marca de que la EEPROM tiene una calib
 // el calibrador (tecla t) lo comprueba y la tecla i lo invierte servo a servo.
 static const int8_t SENTIDO[12] = {1, -1, 1, 1, 1, -1, 1, -1, 1, 1, 1, -1};
 
-// Orden de las zancadas: la de detras y luego la de delante de cada lado
-static const uint8_t ORDEN[4] = {TRASERA_DERECHA, DELANTERA_DERECHA, TRASERA_IZQUIERDA,
-                                 DELANTERA_IZQUIERDA};
+// Orden de las zancadas al ir hacia delante. En las otras direcciones se gira con el rumbo
+// (ver caminar): asi el peso queda igual de lejos del borde del triangulo en las cuatro
+static const uint8_t ORDEN[4] = {DELANTERA_IZQUIERDA, TRASERA_DERECHA, DELANTERA_DERECHA,
+                                 TRASERA_IZQUIERDA};
 
 // ---- Servos ----
 
@@ -218,13 +219,15 @@ void Aranya::zancada(uint8_t pata, float u[4], float destino, float dx, float dy
 void Aranya::caminar(float adelante, float derecha, float giro, uint8_t pasos) {
   // Cada pie pisa de +3/8 a -3/8 de paso: tras cada zancada el cuerpo avanza 1/4 de paso
   float u[4] = {0, 0, 0, 0};
+  // Cuartos de vuelta del rumbo en horario, como se numeran las patas: delante, derecha, atras, izquierda
+  uint8_t rumbo = fabsf(adelante) >= fabsf(derecha) ? (adelante < 0 ? 2 : 0) : (derecha > 0 ? 1 : 3);
   while (pasos--) {
-    for (uint8_t pata : ORDEN) {
-      zancada(pata, u, 0.375f, derecha, adelante, giro);
+    for (uint8_t orden : ORDEN) {
+      zancada((orden + rumbo) % 4, u, 0.375f, derecha, adelante, giro);
       for (float& v : u) v -= 0.25f;
     }
   }
-  for (uint8_t pata : ORDEN) zancada(pata, u, 0, derecha, adelante, giro);
+  for (uint8_t orden : ORDEN) zancada((orden + rumbo) % 4, u, 0, derecha, adelante, giro);
   levantarse();
 }
 
